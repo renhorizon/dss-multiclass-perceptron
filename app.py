@@ -31,29 +31,29 @@ st.set_page_config(page_title="DSS Prioritas Kecelakaan", layout="wide")
 st.markdown(
     """
     <style>
-    .stApp { background: #f6f7f9; color: #101828; }
-    .stApp h1, .stApp h2, .stApp h3, .stApp label, .stApp p { color: #101828 !important; }
+    .stApp { background: #f0efe0; color: #304b8e; }
+    .stApp h1, .stApp h2, .stApp h3, .stApp label, .stApp p { color: #304b8e !important; }
     .block-container { padding-top: 2rem; max-width: 1200px; }
-    .kartu { background: #ffffff; border: 1px solid #e4e7ec; border-radius: 14px;
+    .kartu { background: #fffef8; border: 1px solid #83d7ea; border-radius: 14px;
              padding: 1.25rem 1.5rem; margin-bottom: 1rem; }
-    .kartu h3 { margin: 0 0 .5rem 0; font-size: 1rem; color: #667085;
+    .kartu h3 { margin: 0 0 .5rem 0; font-size: 1rem; color: #4688bd;
                 text-transform: uppercase; letter-spacing: .06em; }
     .prioritas { font-size: 2.6rem; font-weight: 700; line-height: 1.1; }
-    .kecil { color: #667085; font-size: .9rem; }
-    div[data-testid="stForm"] { background: #ffffff; border: 1px solid #e4e7ec;
+    .kecil { color: #4688bd; font-size: .9rem; }
+    div[data-testid="stForm"] { background: #fffef8; border: 1px solid #83d7ea;
                                border-radius: 14px; padding: 1.25rem 1.5rem; }
     
     div[data-testid="stFormSubmitButton"] button {
-        background: #4f46e5 !important; color: #ffffff !important;
+        background: #4688bd !important; color: #fffef8 !important;
         border: none !important; border-radius: 10px !important;
         padding: .8rem 1.5rem !important; font-size: 1.05rem !important;
         font-weight: 700 !important; width: 100%;
-        box-shadow: 0 4px 14px rgba(79,70,229,.35);
+        box-shadow: 0 4px 14px rgba(70,136,189,.4);
     }
-    div[data-testid="stFormSubmitButton"] button:hover { background: #4338ca !important; }
-    div[data-testid="stFormSubmitButton"] button p { color: #ffffff !important; }
-    .stApp h1 { color: #312e81 !important; }
-    div[data-testid="stMetric"] { background: #eef2ff; border-radius: 10px; padding: .6rem .9rem; }
+    div[data-testid="stFormSubmitButton"] button:hover { background: #304b8e !important; }
+    div[data-testid="stFormSubmitButton"] button p { color: #fffef8 !important; }
+    .stApp h1 { color: #304b8e !important; }
+    div[data-testid="stMetric"] { background: #e3f5fa; border-radius: 10px; padding: .6rem .9rem; }
     </style>
     """,
     unsafe_allow_html=True,
