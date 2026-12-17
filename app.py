@@ -4,7 +4,7 @@ from pathlib import Path
 import streamlit as st
 
 from src.perceptron import PRIORITAS, faktor_berpengaruh, perbarui_bobot, prediksi
-from src.praproses import KATEGORI, buat_vektor
+from src.praproses import buat_vektor
 
 LABEL = {
     "Day_of_week": "Hari kejadian",
@@ -53,29 +53,69 @@ st.markdown(
     unsafe_allow_html=True,
 )
 
+
+def pilihan(kolom):
+    opsi = parameter["kategori"][kolom]
+    if kolom == "Type_of_collision":
+        opsi = ["Belum diketahui"] + opsi
+    return st.selectbox(LABEL[kolom], opsi, index=1 if kolom == "Type_of_collision" else 0)
+
+
+st.title("DSS Prioritas Penanganan Kecelakaan")
+st.caption("Multiclass Perceptron menetapkan prioritas Rendah, Sedang, atau Tinggi dari satu laporan kecelakaan.")
+st.divider()
+
 kiri, kanan = st.columns([3, 2], gap="large")
 
 with kiri:
+    st.subheader("1. Laporan kecelakaan")
     with st.form("laporan"):
-        st.subheader("Laporan kecelakaan")
-        kolom1, kolom2 = st.columns(2)
         laporan = {}
+
+        st.markdown("**Waktu dan lokasi**")
+        kolom1, kolom2 = st.columns(2)
         with kolom1:
             laporan["jam"] = st.number_input("Jam kejadian", 0, 23, 17)
+            laporan["Day_of_week"] = pilihan("Day_of_week")
+        with kolom2:
             laporan["menit"] = st.number_input("Menit", 0, 59, 0)
+            laporan["Area_accident_occured"] = pilihan("Area_accident_occured")
+
+        st.divider()
+        st.markdown("**Kondisi jalan**")
+        kolom1, kolom2 = st.columns(2)
+        with kolom1:
+            laporan["Lanes_or_Medians"] = pilihan("Lanes_or_Medians")
+            laporan["Types_of_Junction"] = pilihan("Types_of_Junction")
+            laporan["Road_surface_conditions"] = pilihan("Road_surface_conditions")
+        with kolom2:
+            laporan["Road_allignment"] = pilihan("Road_allignment")
+            laporan["Road_surface_type"] = pilihan("Road_surface_type")
+
+        st.divider()
+        st.markdown("**Lingkungan**")
+        kolom1, kolom2 = st.columns(2)
+        with kolom1:
+            laporan["Light_conditions"] = pilihan("Light_conditions")
+        with kolom2:
+            laporan["Weather_conditions"] = pilihan("Weather_conditions")
+
+        st.divider()
+        st.markdown("**Kejadian**")
+        kolom1, kolom2 = st.columns(2)
+        with kolom1:
+            laporan["Type_of_collision"] = pilihan("Type_of_collision")
             laporan["Number_of_vehicles_involved"] = st.number_input("Perkiraan jumlah kendaraan", 1, 20, 2)
+        with kolom2:
+            laporan["Type_of_vehicle"] = pilihan("Type_of_vehicle")
             korban_belum_diketahui = st.checkbox("Jumlah korban belum diketahui")
             laporan["Number_of_casualties"] = st.number_input(
                 "Perkiraan jumlah korban", 1, 30, 1, disabled=korban_belum_diketahui)
-        with kolom2:
-            for kolom in KATEGORI:
-                pilihan = parameter["kategori"][kolom]
-                if kolom == "Type_of_collision":
-                    pilihan = ["Belum diketahui"] + pilihan
-                laporan[kolom] = st.selectbox(LABEL[kolom], pilihan, index=1 if kolom == "Type_of_collision" else 0)
+
         terkirim = st.form_submit_button("Tetapkan prioritas", use_container_width=True)
 
 with kanan:
+    st.subheader("2. Hasil keputusan")
     if terkirim:
         vektor = buat_vektor(laporan, parameter)
         belum_diketahui = korban_belum_diketahui or laporan["Type_of_collision"] == "Belum diketahui"
@@ -93,25 +133,31 @@ with kanan:
             unsafe_allow_html=True,
         )
         if akhir != awal:
-            st.info("Prioritas dinaikkan satu tingkat karena margin tidak melebihi ambang keraguan model.")
+            st.info("Prioritas dinaikkan satu tingkat karena margin tidak melebihi ambang "
+                    "keraguan model atau data penting belum diketahui.")
+
         with st.container(border=True):
             st.markdown("**SKOR KELAS**")
+            kolom_skor = st.columns(3)
             for i, kelas in enumerate(PRIORITAS):
-                st.metric(kelas, f"{skor[i]:.2f}")
-        st.markdown("**FAKTOR PALING BERPENGARUH**")
-        faktor = faktor_berpengaruh(vektor, parameter, akhir)
-        if faktor:
-            terbesar = faktor[0][1]
-            for nama_faktor, nilai in faktor:
-                st.write(nama_faktor)
-                st.progress(min(nilai / terbesar, 1.0), text=f"{nilai:.2f}")
-        else:
-            st.write("Tidak ada faktor positif yang menonjol.")
+                with kolom_skor[i]:
+                    st.metric(kelas, f"{skor[i]:.2f}")
+
+        with st.container(border=True):
+            st.markdown("**FAKTOR PALING BERPENGARUH**")
+            faktor = faktor_berpengaruh(vektor, parameter, akhir)
+            if faktor:
+                terbesar = faktor[0][1]
+                for nama_faktor, nilai in faktor:
+                    st.write(nama_faktor)
+                    st.progress(min(nilai / terbesar, 1.0), text=f"{nilai:.2f}")
+            else:
+                st.write("Tidak ada faktor positif yang menonjol.")
     else:
         st.markdown(
             """
             <div class="kartu">
-              <h3>Hasil</h3>
+              <h3>Belum ada hasil</h3>
               <div class="kecil">Isi laporan kecelakaan di sebelah kiri, lalu klik
               <b>Tetapkan prioritas</b>. Prioritas akhir, skor ketiga kelas, dan
               tiga faktor paling berpengaruh akan tampil di sini.</div>
@@ -120,9 +166,8 @@ with kanan:
             unsafe_allow_html=True,
         )
 
-
 st.divider()
-st.subheader("Label aktual dan log keputusan")
+st.subheader("3. Label aktual dan log keputusan")
 st.caption("Simulasi umpan balik flowchart: masukkan label aktual dari hasil penanganan. "
            "Jika tidak sesuai prioritas akhir, bobot model diperbarui dan dicatat di log sesi ini.")
 if st.session_state.terakhir is None:
