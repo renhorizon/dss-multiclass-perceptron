@@ -38,6 +38,18 @@ st.markdown(
     .kecil { color: #667085; font-size: .9rem; }
     div[data-testid="stForm"] { background: #ffffff; border: 1px solid #e4e7ec;
                                border-radius: 14px; padding: 1.25rem 1.5rem; }
+    
+    div[data-testid="stFormSubmitButton"] button {
+        background: #4f46e5 !important; color: #ffffff !important;
+        border: none !important; border-radius: 10px !important;
+        padding: .8rem 1.5rem !important; font-size: 1.05rem !important;
+        font-weight: 700 !important; width: 100%;
+        box-shadow: 0 4px 14px rgba(79,70,229,.35);
+    }
+    div[data-testid="stFormSubmitButton"] button:hover { background: #4338ca !important; }
+    div[data-testid="stFormSubmitButton"] button p { color: #ffffff !important; }
+    .stApp h1 { color: #312e81 !important; }
+    div[data-testid="stMetric"] { background: #eef2ff; border-radius: 10px; padding: .6rem .9rem; }
     </style>
     """,
     unsafe_allow_html=True,
