@@ -27,7 +27,8 @@ st.set_page_config(page_title="DSS Prioritas Kecelakaan", layout="wide")
 st.markdown(
     """
     <style>
-    .stApp { background: #f6f7f9; }
+    .stApp { background: #f6f7f9; color: #101828; }
+    .stApp h1, .stApp h2, .stApp h3, .stApp label, .stApp p { color: #101828 !important; }
     .block-container { padding-top: 2rem; max-width: 1200px; }
     .kartu { background: #ffffff; border: 1px solid #e4e7ec; border-radius: 14px;
              padding: 1.25rem 1.5rem; margin-bottom: 1rem; }
@@ -79,10 +80,11 @@ with kanan:
         )
         if akhir != awal:
             st.info("Prioritas dinaikkan satu tingkat karena margin tidak melebihi ambang keraguan model.")
-        st.markdown('<div class="kartu"><h3>Skor kelas</h3></div>', unsafe_allow_html=True)
-        for i, kelas in enumerate(PRIORITAS):
-            st.metric(kelas, f"{skor[i]:.2f}")
-        st.markdown('<div class="kartu"><h3>Faktor paling berpengaruh</h3></div>', unsafe_allow_html=True)
+        with st.container(border=True):
+            st.markdown("**SKOR KELAS**")
+            for i, kelas in enumerate(PRIORITAS):
+                st.metric(kelas, f"{skor[i]:.2f}")
+        st.markdown("**FAKTOR PALING BERPENGARUH**")
         faktor = faktor_berpengaruh(vektor, parameter, akhir)
         if faktor:
             terbesar = faktor[0][1]
