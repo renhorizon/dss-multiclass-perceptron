@@ -31,64 +31,23 @@ st.set_page_config(page_title="DSS Prioritas Kecelakaan", layout="wide")
 st.markdown(
     """
     <style>
-    .stApp { background: #eaf7fc; color: #304b8e; }
-    .stApp h1, .stApp h2, .stApp h3, .stApp label, .stApp p { color: #304b8e !important; }
     .block-container { padding-top: 2rem; max-width: 1200px; }
-    .kartu { background: #ffffff; border: 1px solid #83d7ea; border-radius: 14px;
+    .kartu { background: var(--secondary-background-color);
+             border: 1px solid var(--primary-color); border-radius: 14px;
              padding: 1.25rem 1.5rem; margin-bottom: 1rem; }
-    .kartu h3 { margin: 0 0 .5rem 0; font-size: 1rem; color: #4688bd;
-                text-transform: uppercase; letter-spacing: .06em; }
+    .kartu h3 { margin: 0 0 .5rem 0; font-size: 1rem;
+                text-transform: uppercase; letter-spacing: .06em; opacity: .75; }
     .prioritas { font-size: 2.6rem; font-weight: 700; line-height: 1.1; }
-    .kecil { color: #4688bd; font-size: .9rem; }
-    div[data-testid="stForm"] { background: #ffffff; border: 1px solid #83d7ea;
+    .kecil { opacity: .75; font-size: .9rem; }
+    div[data-testid="stForm"] { background: var(--secondary-background-color);
+                               border: 1px solid var(--primary-color);
                                border-radius: 14px; padding: 1.25rem 1.5rem; }
-    
     div[data-testid="stFormSubmitButton"] button {
-        background: #4688bd !important; color: #ffffff !important;
-        border: none !important; border-radius: 10px !important;
-        padding: .8rem 1.5rem !important; font-size: 1.05rem !important;
-        font-weight: 700 !important; width: 100%;
-        box-shadow: 0 4px 14px rgba(70,136,189,.4);
+        border-radius: 10px !important; padding: .8rem 1.5rem !important;
+        font-size: 1.05rem !important; font-weight: 700 !important; width: 100%;
     }
-    div[data-testid="stFormSubmitButton"] button:hover { background: #304b8e !important; }
-    div[data-testid="stFormSubmitButton"] button p { color: #ffffff !important; }
-    .stApp h1 { color: #304b8e !important; }
-    div[data-testid="stMetric"] { background: #d9f1f9; border-radius: 10px; padding: .6rem .9rem; }
-
-    div[data-testid="stNumberInput"] input,
-    div[data-testid="stSelectbox"] div[data-baseweb="select"] > div {
-        background: #ffffff !important; color: #304b8e !important;
-        border: 1px solid #83d7ea !important;
-    }
-    div[data-testid="stSelectbox"] svg { fill: #4688bd !important; }
-    </style>
-    """,
-    unsafe_allow_html=True,
-)
-
-st.title("DSS Prioritas Penanganan Kecelakaan")
-st.caption("Multiclass Perceptron menetapkan prioritas Rendah, Sedang, atau Tinggi dari satu laporan kecelakaan.")
-
-st.markdown(
-    """
-    <style>
-    @media (prefers-color-scheme: dark) {
-        .stApp { background: #131b2b; color: #cfeae0; }
-        .stApp h1, .stApp h2, .stApp h3, .stApp label, .stApp p { color: #cfeae0 !important; }
-        .kartu, div[data-testid="stForm"] { background: #2f4a63; border-color: #5b91a3; }
-        .kartu h3, .kecil { color: #cfeae0; }
-        div[data-testid="stMetric"] { background: #131b2b; }
-        div[data-testid="stNumberInput"] input,
-        div[data-testid="stSelectbox"] div[data-baseweb="select"],
-        div[data-testid="stSelectbox"] div[data-baseweb="select"] > div,
-        div[data-testid="stSelectbox"] input {
-            background: #131b2b !important; color: #cfeae0 !important;
-            border: 1px solid #5b91a3 !important;
-        }
-        div[data-testid="stFormSubmitButton"] button { background: #5b91a3 !important; color: #131b2b !important; }
-        div[data-testid="stFormSubmitButton"] button p { color: #131b2b !important; }
-        div[data-testid="stFormSubmitButton"] button:hover { background: #cfeae0 !important; }
-    }
+    div[data-testid="stMetric"] { background: var(--background-color);
+                                  border-radius: 10px; padding: .6rem .9rem; }
     </style>
     """,
     unsafe_allow_html=True,
