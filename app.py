@@ -69,7 +69,7 @@ st.markdown(
 st.title("DSS Prioritas Penanganan Kecelakaan")
 st.caption("Multiclass Perceptron menetapkan prioritas Rendah, Sedang, atau Tinggi dari satu laporan kecelakaan.")
 
-gelap = st.toggle("Mode gelap")
+gelap = st.context.theme.type == "dark"
 if gelap:
     st.markdown(
         """
