@@ -81,7 +81,7 @@ with kiri:
                 pilihan = parameter["kategori"][kolom]
                 if kolom == "Type_of_collision":
                     pilihan = ["Belum diketahui"] + pilihan
-                laporan[kolom] = st.selectbox(LABEL[kolom], pilihan)
+                laporan[kolom] = st.selectbox(LABEL[kolom], pilihan, index=1 if kolom == "Type_of_collision" else 0)
         terkirim = st.form_submit_button("Tetapkan prioritas", use_container_width=True)
 
 with kanan:
