@@ -3,7 +3,7 @@ from pathlib import Path
 
 import streamlit as st
 
-from src.perceptron import PRIORITAS, faktor_berpengaruh, prediksi
+from src.perceptron import PRIORITAS, faktor_berpengaruh, perbarui_bobot, prediksi
 from src.praproses import KATEGORI, buat_vektor
 
 LABEL = {
@@ -21,7 +21,11 @@ LABEL = {
 }
 WARNA = {"Rendah": "#1d9e75", "Sedang": "#e8a13a", "Tinggi": "#d64545"}
 
-parameter = json.loads(Path("model/parameter_model.json").read_text())
+if "parameter" not in st.session_state:
+    st.session_state.parameter = json.loads(Path("model/parameter_model.json").read_text())
+    st.session_state.log = []
+    st.session_state.terakhir = None
+parameter = st.session_state.parameter
 
 st.set_page_config(page_title="DSS Prioritas Kecelakaan", layout="wide")
 st.markdown(
@@ -69,16 +73,23 @@ with kiri:
             laporan["jam"] = st.number_input("Jam kejadian", 0, 23, 17)
             laporan["menit"] = st.number_input("Menit", 0, 59, 0)
             laporan["Number_of_vehicles_involved"] = st.number_input("Perkiraan jumlah kendaraan", 1, 20, 2)
-            laporan["Number_of_casualties"] = st.number_input("Perkiraan jumlah korban", 1, 30, 1)
+            korban_belum_diketahui = st.checkbox("Jumlah korban belum diketahui")
+            laporan["Number_of_casualties"] = st.number_input(
+                "Perkiraan jumlah korban", 1, 30, 1, disabled=korban_belum_diketahui)
         with kolom2:
             for kolom in KATEGORI:
-                laporan[kolom] = st.selectbox(LABEL[kolom], parameter["kategori"][kolom])
+                pilihan = parameter["kategori"][kolom]
+                if kolom == "Type_of_collision":
+                    pilihan = ["Belum diketahui"] + pilihan
+                laporan[kolom] = st.selectbox(LABEL[kolom], pilihan)
         terkirim = st.form_submit_button("Tetapkan prioritas", use_container_width=True)
 
 with kanan:
     if terkirim:
         vektor = buat_vektor(laporan, parameter)
-        awal, akhir, skor, margin = prediksi(vektor, parameter)
+        belum_diketahui = korban_belum_diketahui or laporan["Type_of_collision"] == "Belum diketahui"
+        awal, akhir, skor, margin = prediksi(vektor, parameter, belum_diketahui)
+        st.session_state.terakhir = {"vektor": vektor, "akhir": akhir}
         nama = PRIORITAS[akhir]
         st.markdown(
             f"""
@@ -117,3 +128,31 @@ with kanan:
             """,
             unsafe_allow_html=True,
         )
+
+
+st.divider()
+st.subheader("Label aktual dan log keputusan")
+st.caption("Simulasi umpan balik flowchart: masukkan label aktual dari hasil penanganan. "
+           "Jika tidak sesuai prioritas akhir, bobot model diperbarui dan dicatat di log sesi ini.")
+if st.session_state.terakhir is None:
+    st.info("Tetapkan prioritas terlebih dahulu, lalu masukkan label aktualnya di sini.")
+else:
+    kolom_label, kolom_tombol = st.columns([2, 1])
+    with kolom_label:
+        label_aktual = st.selectbox("Label aktual", PRIORITAS)
+    with kolom_tombol:
+        st.write("")
+        if st.button("Kirim label aktual", use_container_width=True):
+            terakhir = st.session_state.terakhir
+            aktual = PRIORITAS.index(label_aktual)
+            berubah = perbarui_bobot(parameter, terakhir["vektor"], aktual, terakhir["akhir"])
+            st.session_state.log.append({
+                "prioritas_akhir": PRIORITAS[terakhir["akhir"]],
+                "label_aktual": label_aktual,
+                "sesuai": "Ya" if aktual == terakhir["akhir"] else "Tidak",
+                "bobot_diperbarui": "Ya" if berubah else "Tidak",
+            })
+            st.session_state.terakhir = None
+            st.rerun()
+if st.session_state.log:
+    st.dataframe(st.session_state.log, use_container_width=True)
