@@ -19,7 +19,7 @@ LABEL = {
     "Type_of_collision": "Jenis tabrakan",
     "Type_of_vehicle": "Jenis kendaraan",
 }
-WARNA = {"Rendah": "#1d9e75", "Sedang": "#e8a13a", "Tinggi": "#d64545"}
+WARNA = {"Rendah": "#4688bd", "Sedang": "#304b8e", "Tinggi": "#304b8e"}
 
 if "parameter" not in st.session_state:
     st.session_state.parameter = json.loads(Path("model/parameter_model.json").read_text())
@@ -31,29 +31,29 @@ st.set_page_config(page_title="DSS Prioritas Kecelakaan", layout="wide")
 st.markdown(
     """
     <style>
-    .stApp { background: #f0efe0; color: #304b8e; }
+    .stApp { background: #eaf7fc; color: #304b8e; }
     .stApp h1, .stApp h2, .stApp h3, .stApp label, .stApp p { color: #304b8e !important; }
     .block-container { padding-top: 2rem; max-width: 1200px; }
-    .kartu { background: #fffef8; border: 1px solid #83d7ea; border-radius: 14px;
+    .kartu { background: #ffffff; border: 1px solid #83d7ea; border-radius: 14px;
              padding: 1.25rem 1.5rem; margin-bottom: 1rem; }
     .kartu h3 { margin: 0 0 .5rem 0; font-size: 1rem; color: #4688bd;
                 text-transform: uppercase; letter-spacing: .06em; }
     .prioritas { font-size: 2.6rem; font-weight: 700; line-height: 1.1; }
     .kecil { color: #4688bd; font-size: .9rem; }
-    div[data-testid="stForm"] { background: #fffef8; border: 1px solid #83d7ea;
+    div[data-testid="stForm"] { background: #ffffff; border: 1px solid #83d7ea;
                                border-radius: 14px; padding: 1.25rem 1.5rem; }
     
     div[data-testid="stFormSubmitButton"] button {
-        background: #4688bd !important; color: #fffef8 !important;
+        background: #4688bd !important; color: #ffffff !important;
         border: none !important; border-radius: 10px !important;
         padding: .8rem 1.5rem !important; font-size: 1.05rem !important;
         font-weight: 700 !important; width: 100%;
         box-shadow: 0 4px 14px rgba(70,136,189,.4);
     }
     div[data-testid="stFormSubmitButton"] button:hover { background: #304b8e !important; }
-    div[data-testid="stFormSubmitButton"] button p { color: #fffef8 !important; }
+    div[data-testid="stFormSubmitButton"] button p { color: #ffffff !important; }
     .stApp h1 { color: #304b8e !important; }
-    div[data-testid="stMetric"] { background: #e3f5fa; border-radius: 10px; padding: .6rem .9rem; }
+    div[data-testid="stMetric"] { background: #d9f1f9; border-radius: 10px; padding: .6rem .9rem; }
     </style>
     """,
     unsafe_allow_html=True,
@@ -93,7 +93,7 @@ with kanan:
         nama = PRIORITAS[akhir]
         st.markdown(
             f"""
-            <div class="kartu">
+            <div class="kartu" style="border-left: 8px solid {WARNA[nama]}">
               <h3>Prioritas akhir</h3>
               <div class="prioritas" style="color:{WARNA[nama]}">{nama}</div>
               <div class="kecil">Prediksi awal {PRIORITAS[awal]} · margin {margin:.2f}</div>
