@@ -80,7 +80,9 @@ if gelap:
         .kartu h3, .kecil { color: #cfeae0; }
         div[data-testid="stMetric"] { background: #131b2b; }
         div[data-testid="stNumberInput"] input,
-        div[data-testid="stSelectbox"] div[data-baseweb="select"] > div {
+        div[data-testid="stSelectbox"] div[data-baseweb="select"],
+        div[data-testid="stSelectbox"] div[data-baseweb="select"] > div,
+        div[data-testid="stSelectbox"] input {
             background: #131b2b !important; color: #cfeae0 !important;
             border: 1px solid #5b91a3 !important;
         }
