@@ -54,6 +54,13 @@ st.markdown(
     div[data-testid="stFormSubmitButton"] button p { color: #ffffff !important; }
     .stApp h1 { color: #304b8e !important; }
     div[data-testid="stMetric"] { background: #d9f1f9; border-radius: 10px; padding: .6rem .9rem; }
+
+    div[data-testid="stNumberInput"] input,
+    div[data-testid="stSelectbox"] div[data-baseweb="select"] > div {
+        background: #ffffff !important; color: #304b8e !important;
+        border: 1px solid #83d7ea !important;
+    }
+    div[data-testid="stSelectbox"] svg { fill: #4688bd !important; }
     </style>
     """,
     unsafe_allow_html=True,
