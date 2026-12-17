@@ -69,11 +69,10 @@ st.markdown(
 st.title("DSS Prioritas Penanganan Kecelakaan")
 st.caption("Multiclass Perceptron menetapkan prioritas Rendah, Sedang, atau Tinggi dari satu laporan kecelakaan.")
 
-gelap = st.context.theme.type == "dark"
-if gelap:
-    st.markdown(
-        """
-        <style>
+st.markdown(
+    """
+    <style>
+    @media (prefers-color-scheme: dark) {
         .stApp { background: #131b2b; color: #cfeae0; }
         .stApp h1, .stApp h2, .stApp h3, .stApp label, .stApp p { color: #cfeae0 !important; }
         .kartu, div[data-testid="stForm"] { background: #2f4a63; border-color: #5b91a3; }
@@ -89,10 +88,11 @@ if gelap:
         div[data-testid="stFormSubmitButton"] button { background: #5b91a3 !important; color: #131b2b !important; }
         div[data-testid="stFormSubmitButton"] button p { color: #131b2b !important; }
         div[data-testid="stFormSubmitButton"] button:hover { background: #cfeae0 !important; }
-        </style>
-        """,
-        unsafe_allow_html=True,
-    )
+    }
+    </style>
+    """,
+    unsafe_allow_html=True,
+)
 
 kiri, kanan = st.columns([3, 2], gap="large")
 
